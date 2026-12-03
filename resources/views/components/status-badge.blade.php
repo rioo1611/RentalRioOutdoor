@@ -2,21 +2,21 @@
 
 @php
     $colorMap = [
-        'Menunggu Pembayaran' => 'bg-slate-100 text-slate-700 border-slate-300',
-        'Menunggu Verifikasi' => 'bg-amber-100 text-amber-800 border-amber-300',
-        'Disetujui' => 'bg-sky-100 text-sky-800 border-sky-300',
-        'Sedang Disewa' => 'bg-indigo-100 text-indigo-800 border-indigo-300',
-        'Selesai' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
-        'Ditolak' => 'bg-rose-100 text-rose-800 border-rose-300',
-        'Dibatalkan' => 'bg-zinc-100 text-zinc-600 border-zinc-300',
-        'Terverifikasi' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
-        'Tersedia' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
-        'Habis' => 'bg-rose-100 text-rose-800 border-rose-300',
-        'Nonaktif' => 'bg-zinc-200 text-zinc-700 border-zinc-300',
+        'Menunggu Pembayaran' => 'bg-stone-100 text-stone-700 border-stone-200',
+        'Menunggu Verifikasi' => 'bg-amber-50 text-amber-800 border-amber-200',
+        'Disetujui' => 'bg-sky-50 text-sky-800 border-sky-200',
+        'Sedang Disewa' => 'bg-slate-100 text-slate-800 border-slate-300',
+        'Selesai' => 'bg-[#EEF4F0] text-[#2F4F3E] border-[#D1E0D7]',
+        'Ditolak' => 'bg-red-50 text-red-700 border-red-200',
+        'Dibatalkan' => 'bg-stone-100 text-stone-500 border-stone-200',
+        'Terverifikasi' => 'bg-[#EEF4F0] text-[#2F4F3E] border-[#D1E0D7]',
+        'Tersedia' => 'bg-[#EEF4F0] text-[#2F4F3E] border-[#D1E0D7]',
+        'Habis' => 'bg-red-50 text-red-700 border-red-200',
+        'Nonaktif' => 'bg-stone-100 text-stone-500 border-stone-200',
     ];
-    $classes = $colorMap[$status ?? ''] ?? 'bg-slate-100 text-slate-700 border-slate-200';
+    $classes = $colorMap[$status ?? ''] ?? 'bg-stone-100 text-stone-700 border-stone-200';
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {$classes}"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border {$classes}"]) }}>
     {{ $status }}
 </span>

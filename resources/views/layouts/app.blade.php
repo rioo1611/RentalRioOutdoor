@@ -3,35 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'RioRentalOutdoor') — Sewa Alat Camping & Outdoor</title>
+    <title>@yield('title', 'RioRentalOutdoor') — Sewa Alat Outdoor</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        forest: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
-                            950: '#052e16',
-                        }
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
 </head>
-<body class="min-h-screen flex flex-col bg-stone-50 text-slate-800 antialiased">
+<body class="min-h-screen flex flex-col bg-[#F7F6F2] text-stone-800 font-sans antialiased">
     @php
         $user = auth()->user();
         $cartCount = $user && $user->isPelanggan() ? array_sum(session('cart', [])) : 0;
@@ -40,58 +29,54 @@
             : 0;
     @endphp
 
-    <header class="sticky top-0 z-40 bg-forest-950/95 backdrop-blur border-b border-forest-800/60 text-white shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="sticky top-0 z-40 bg-white border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between h-16 gap-4">
-                <a href="{{ $user && $user->isAdmin() ? route('admin.dashboard') : route('home') }}" class="flex items-center gap-2.5 group shrink-0">
-                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-amber-500 text-forest-950 shadow-sm group-hover:bg-amber-400 transition">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <a href="{{ $user && $user->isAdmin() ? route('admin.dashboard') : route('home') }}" class="flex items-center gap-2.5 shrink-0">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-stone-900 text-white">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 20h18L12 4 3 20z"/>
-                            <path d="M12 4v16"/>
-                            <path d="M8.5 20L12 13l3.5 7"/>
+                            <path d="M9.5 20L12 14l2.5 6"/>
                         </svg>
                     </span>
-                    <div>
-                        <div class="font-extrabold tracking-tight text-base leading-none">RioRentalOutdoor</div>
-                        <div class="text-[11px] text-emerald-200/80 font-medium mt-0.5">Sewa Peralatan Outdoor</div>
-                    </div>
+                    <span class="font-bold tracking-tight text-stone-900 text-base">RioRentalOutdoor</span>
                 </a>
 
-                <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+                <nav class="hidden md:flex items-center gap-1 text-sm">
                     @if ($user && $user->isAdmin())
-                        <a href="{{ route('admin.dashboard') }}" class="px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.dashboard') ? 'bg-forest-800 text-white' : 'text-emerald-100/85 hover:bg-forest-900 hover:text-white' }}">
-                            Dashboard Admin
+                        <a href="{{ route('admin.dashboard') }}" class="px-3 py-1.5 rounded-lg transition {{ request()->routeIs('admin.dashboard') ? 'bg-stone-100 text-stone-900 font-semibold' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50' }}">
+                            Dashboard
                         </a>
-                        <a href="{{ route('admin.kategori.index') }}" class="px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.kategori.*') ? 'bg-forest-800 text-white' : 'text-emerald-100/85 hover:bg-forest-900 hover:text-white' }}">
+                        <a href="{{ route('admin.kategori.index') }}" class="px-3 py-1.5 rounded-lg transition {{ request()->routeIs('admin.kategori.*') ? 'bg-stone-100 text-stone-900 font-semibold' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50' }}">
                             Kategori
                         </a>
-                        <a href="{{ route('admin.alat.index') }}" class="px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.alat.*') ? 'bg-forest-800 text-white' : 'text-emerald-100/85 hover:bg-forest-900 hover:text-white' }}">
+                        <a href="{{ route('admin.alat.index') }}" class="px-3 py-1.5 rounded-lg transition {{ request()->routeIs('admin.alat.*') ? 'bg-stone-100 text-stone-900 font-semibold' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50' }}">
                             Alat Outdoor
                         </a>
-                        <a href="{{ route('admin.penyewaan.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.penyewaan.*') ? 'bg-forest-800 text-white' : 'text-emerald-100/85 hover:bg-forest-900 hover:text-white' }}">
-                            <span>Verifikasi & Sewa</span>
+                        <a href="{{ route('admin.penyewaan.index') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition {{ request()->routeIs('admin.penyewaan.*') ? 'bg-stone-100 text-stone-900 font-semibold' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50' }}">
+                            <span>Penyewaan</span>
                             @if ($pendingVerifikasiCount > 0)
-                                <span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-500 text-forest-950">{{ $pendingVerifikasiCount }}</span>
+                                <span class="px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-amber-100 text-amber-800 border border-amber-200">{{ $pendingVerifikasiCount }}</span>
                             @endif
                         </a>
-                        <a href="{{ route('admin.pengembalian.index') }}" class="px-3 py-2 rounded-lg transition {{ request()->routeIs('admin.pengembalian.*') ? 'bg-forest-800 text-white' : 'text-emerald-100/85 hover:bg-forest-900 hover:text-white' }}">
+                        <a href="{{ route('admin.pengembalian.index') }}" class="px-3 py-1.5 rounded-lg transition {{ request()->routeIs('admin.pengembalian.*') ? 'bg-stone-100 text-stone-900 font-semibold' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50' }}">
                             Pengembalian
                         </a>
                     @else
-                        <a href="{{ route('home') }}" class="px-3 py-2 rounded-lg transition {{ request()->routeIs('home') ? 'bg-forest-800 text-white' : 'text-emerald-100/85 hover:bg-forest-900 hover:text-white' }}">
+                        <a href="{{ route('home') }}" class="px-3 py-1.5 rounded-lg transition {{ request()->routeIs('home') ? 'bg-stone-100 text-stone-900 font-semibold' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50' }}">
                             Beranda
                         </a>
-                        <a href="{{ route('katalog.index') }}" class="px-3 py-2 rounded-lg transition {{ request()->routeIs('katalog.*') ? 'bg-forest-800 text-white' : 'text-emerald-100/85 hover:bg-forest-900 hover:text-white' }}">
+                        <a href="{{ route('katalog.index') }}" class="px-3 py-1.5 rounded-lg transition {{ request()->routeIs('katalog.*') ? 'bg-stone-100 text-stone-900 font-semibold' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50' }}">
                             Katalog Alat
                         </a>
                         @if ($user && $user->isPelanggan())
-                            <a href="{{ route('keranjang.index') }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg transition {{ request()->routeIs('keranjang.*') || request()->routeIs('checkout.*') ? 'bg-forest-800 text-white' : 'text-emerald-100/85 hover:bg-forest-900 hover:text-white' }}">
+                            <a href="{{ route('keranjang.index') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition {{ request()->routeIs('keranjang.*') || request()->routeIs('checkout.*') ? 'bg-stone-100 text-stone-900 font-semibold' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50' }}">
                                 <span>Keranjang</span>
                                 @if ($cartCount > 0)
-                                    <span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-500 text-forest-950">{{ $cartCount }}</span>
+                                    <span class="px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-stone-900 text-white">{{ $cartCount }}</span>
                                 @endif
                             </a>
-                            <a href="{{ route('penyewaan.index') }}" class="px-3 py-2 rounded-lg transition {{ request()->routeIs('penyewaan.*') || request()->routeIs('pembayaran.*') ? 'bg-forest-800 text-white' : 'text-emerald-100/85 hover:bg-forest-900 hover:text-white' }}">
+                            <a href="{{ route('penyewaan.index') }}" class="px-3 py-1.5 rounded-lg transition {{ request()->routeIs('penyewaan.*') || request()->routeIs('pembayaran.*') ? 'bg-stone-100 text-stone-900 font-semibold' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50' }}">
                                 Penyewaan Saya
                             </a>
                         @endif
@@ -100,42 +85,41 @@
 
                 <div class="flex items-center gap-2">
                     @auth
-                        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-forest-900/90 border border-forest-800 text-xs">
-                            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span class="font-semibold text-white">{{ $user->nama }}</span>
-                            <span class="px-1.5 py-0.5 rounded bg-forest-800 text-emerald-200 uppercase text-[10px] font-bold">{{ $user->role }}</span>
-                        </div>
+                        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-100 text-xs font-medium text-stone-700">
+                            <span>{{ $user->nama }}</span>
+                            <span class="text-stone-400">•</span>
+                            <span class="capitalize text-stone-500">{{ $user->role }}</span>
+                        </span>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600/90 hover:bg-rose-600 text-white transition">
-                                Logout
+                            <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 border border-stone-200 hover:border-red-200 hover:bg-red-50 hover:text-red-700 transition">
+                                Keluar
                             </button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-emerald-100 hover:bg-forest-900 transition">
+                        <a href="{{ route('login') }}" class="px-3 py-1.5 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100 transition">
                             Login
                         </a>
-                        <a href="{{ route('register') }}" class="px-3.5 py-1.5 rounded-lg text-sm font-bold bg-amber-500 hover:bg-amber-400 text-forest-950 transition shadow-sm">
-                            Registrasi Akun
+                        <a href="{{ route('register') }}" class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-stone-900 hover:bg-stone-800 text-white transition">
+                            Daftar
                         </a>
                     @endauth
                 </div>
             </div>
 
-            {{-- Mobile Nav --}}
-            <div class="flex md:hidden flex-wrap gap-1.5 pb-3 text-xs font-medium border-t border-forest-800/60 pt-2">
+            <div class="flex md:hidden flex-wrap gap-1.5 pb-3 text-xs font-medium border-t border-stone-100 pt-2">
                 @if ($user && $user->isAdmin())
-                    <a href="{{ route('admin.dashboard') }}" class="px-2.5 py-1.5 rounded bg-forest-900 text-emerald-100">Dashboard</a>
-                    <a href="{{ route('admin.kategori.index') }}" class="px-2.5 py-1.5 rounded bg-forest-900 text-emerald-100">Kategori</a>
-                    <a href="{{ route('admin.alat.index') }}" class="px-2.5 py-1.5 rounded bg-forest-900 text-emerald-100">Alat</a>
-                    <a href="{{ route('admin.penyewaan.index') }}" class="px-2.5 py-1.5 rounded bg-forest-900 text-emerald-100">Penyewaan ({{ $pendingVerifikasiCount }})</a>
-                    <a href="{{ route('admin.pengembalian.index') }}" class="px-2.5 py-1.5 rounded bg-forest-900 text-emerald-100">Pengembalian</a>
+                    <a href="{{ route('admin.dashboard') }}" class="px-2.5 py-1 rounded bg-stone-100 text-stone-800">Dashboard</a>
+                    <a href="{{ route('admin.kategori.index') }}" class="px-2.5 py-1 rounded bg-stone-100 text-stone-800">Kategori</a>
+                    <a href="{{ route('admin.alat.index') }}" class="px-2.5 py-1 rounded bg-stone-100 text-stone-800">Alat</a>
+                    <a href="{{ route('admin.penyewaan.index') }}" class="px-2.5 py-1 rounded bg-stone-100 text-stone-800">Penyewaan ({{ $pendingVerifikasiCount }})</a>
+                    <a href="{{ route('admin.pengembalian.index') }}" class="px-2.5 py-1 rounded bg-stone-100 text-stone-800">Pengembalian</a>
                 @else
-                    <a href="{{ route('home') }}" class="px-2.5 py-1.5 rounded bg-forest-900 text-emerald-100">Beranda</a>
-                    <a href="{{ route('katalog.index') }}" class="px-2.5 py-1.5 rounded bg-forest-900 text-emerald-100">Katalog</a>
+                    <a href="{{ route('home') }}" class="px-2.5 py-1 rounded bg-stone-100 text-stone-800">Beranda</a>
+                    <a href="{{ route('katalog.index') }}" class="px-2.5 py-1 rounded bg-stone-100 text-stone-800">Katalog</a>
                     @if ($user && $user->isPelanggan())
-                        <a href="{{ route('keranjang.index') }}" class="px-2.5 py-1.5 rounded bg-forest-900 text-emerald-100">Keranjang ({{ $cartCount }})</a>
-                        <a href="{{ route('penyewaan.index') }}" class="px-2.5 py-1.5 rounded bg-forest-900 text-emerald-100">Penyewaan Saya</a>
+                        <a href="{{ route('keranjang.index') }}" class="px-2.5 py-1 rounded bg-stone-100 text-stone-800">Keranjang ({{ $cartCount }})</a>
+                        <a href="{{ route('penyewaan.index') }}" class="px-2.5 py-1 rounded bg-stone-100 text-stone-800">Penyewaan Saya</a>
                     @endif
                 @endif
             </div>
@@ -144,23 +128,21 @@
 
     <main class="flex-1">
         @if (session('success') || session('error') || $errors->any())
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-2">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-2">
                 @if (session('success'))
-                    <div class="flex items-center gap-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium shadow-sm">
-                        <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        <span>{{ session('success') }}</span>
+                    <div class="p-3.5 rounded-xl bg-[#EEF4F0] border border-[#D1E0D7] text-[#264233] text-sm font-medium">
+                        {{ session('success') }}
                     </div>
                 @endif
                 @if (session('error'))
-                    <div class="flex items-center gap-3 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm font-medium shadow-sm">
-                        <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span>{{ session('error') }}</span>
+                    <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium">
+                        {{ session('error') }}
                     </div>
                 @endif
                 @if ($errors->any())
-                    <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm shadow-sm">
-                        <div class="font-semibold mb-1">Periksa kembali input Anda:</div>
-                        <ul class="list-disc list-inside space-y-0.5">
+                    <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm">
+                        <div class="font-semibold mb-1">Periksa kembali isian Anda:</div>
+                        <ul class="list-disc list-inside space-y-0.5 text-xs">
                             @foreach ($errors->all() as $err)
                                 <li>{{ $err }}</li>
                             @endforeach
@@ -173,16 +155,10 @@
         @yield('content')
     </main>
 
-    <footer class="mt-12 bg-forest-950 text-emerald-100/80 border-t border-forest-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-white">RioRentalOutdoor</span>
-                <span class="text-emerald-400/70">•</span>
-                <span>Sistem Toko Online Penyewaan Alat Outdoor</span>
-            </div>
-            <div class="text-xs text-emerald-200/70">
-                Terhubung langsung dengan MySQL <code class="px-1.5 py-0.5 rounded bg-forest-900 text-amber-300">toko_online</code>
-            </div>
+    <footer class="mt-16 bg-white border-t border-stone-200 text-stone-500">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <span class="font-semibold text-stone-800">RioRentalOutdoor — Penyewaan Peralatan Outdoor &amp; Pendakian</span>
+            <span>Buka Setiap Hari 08.00 – 21.00 WIB</span>
         </div>
     </footer>
 
