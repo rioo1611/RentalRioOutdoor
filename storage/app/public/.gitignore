@@ -1,0 +1,8 @@
+*
+!.gitignore
+!ktp/
+ktp/*
+!ktp/sample-ktp.svg
+!bukti_bayar/
+bukti_bayar/*
+!bukti_bayar/sample-bukti.svg
