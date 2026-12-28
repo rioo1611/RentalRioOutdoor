@@ -59,11 +59,16 @@
 
             <div class="space-y-3 text-sm">
                 @foreach($items as $item)
+                    @php $warnaItem = $item['warna'] ?? null; @endphp
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-2.5">
-                            <img src="{{ $item['alat']->gambarUrl() }}" alt="{{ $item['alat']->nama_alat }}" class="w-11 h-9 rounded-lg object-cover border border-slate-200 shrink-0">
+                            <img src="{{ $item['alat']->gambarUrl($warnaItem) }}" alt="{{ $item['alat']->nama_alat }}"
+                                class="w-12 h-10 rounded-lg {{ $item['alat']->isStudioPhoto() ? 'object-contain bg-white p-0.5' : 'object-cover' }} border border-slate-200 shrink-0">
                             <div>
                                 <p class="font-bold text-slate-800">{{ $item['alat']->nama_alat }}</p>
+                                @if($warnaItem)
+                                    <span class="inline-block text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded mt-0.5">Warna: {{ $warnaItem }}</span>
+                                @endif
                                 <p class="text-xs text-slate-500">{{ $item['jumlah'] }} unit × Rp {{ number_format($item['alat']->harga_per_hari, 0, ',', '.') }}/hari</p>
                             </div>
                         </div>

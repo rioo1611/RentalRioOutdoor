@@ -59,13 +59,67 @@ class AlatOutdoor extends Model
         $this->save();
     }
 
-    public function gambarUrl(): string
+    /**
+     * Color variants available for equipment with multiple color photos in public/images.
+     *
+     * @return array<int, array{nama: string, hex: string, gambar: string}>
+     */
+    public function varianWarna(): array
     {
+        $nama = strtolower($this->nama_alat ?? '');
+
+        if (! str_contains($nama, 'carrier')) {
+            return [];
+        }
+
+        $candidates = [
+            ['nama' => 'Kuning', 'hex' => '#BDB74E', 'path' => 'images/alat/carrier-kuning.jpg'],
+            ['nama' => 'Hitam', 'hex' => '#1F2937', 'path' => 'images/alat/carrier-hitam.jpg'],
+            ['nama' => 'Tosca', 'hex' => '#497B90', 'path' => 'images/alat/carrier-tosca.jpg'],
+            ['nama' => 'Dark Tosca', 'hex' => '#2E6075', 'path' => 'images/alat/carrier-dark-tosca.jpg'],
+        ];
+
+        $result = [];
+        foreach ($candidates as $item) {
+            if (is_file(public_path($item['path']))) {
+                $result[] = [
+                    'nama' => $item['nama'],
+                    'hex' => $item['hex'],
+                    'gambar' => asset($item['path']),
+                ];
+            }
+        }
+
+        return $result;
+    }
+
+    public function isStudioPhoto(): bool
+    {
+        $nama = strtolower($this->nama_alat ?? '');
+
+        return str_contains($nama, 'carrier') || str_contains($nama, 'daypack');
+    }
+
+    public function gambarUrl(?string $warna = null): string
+    {
+        if ($warna !== null) {
+            foreach ($this->varianWarna() as $varian) {
+                if (strcasecmp($varian['nama'], $warna) === 0) {
+                    return $varian['gambar'];
+                }
+            }
+        }
+
         foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
             $custom = "images/alat/{$this->id_alat}.{$ext}";
             if (is_file(public_path($custom))) {
                 return asset($custom);
             }
+        }
+
+        $varian = $this->varianWarna();
+        if (! empty($varian)) {
+            return $varian[0]['gambar'];
         }
 
         $nama = strtolower($this->nama_alat ?? '');

@@ -3,7 +3,7 @@
 @section('title', 'Beranda')
 
 @section('content')
-{{-- HERO SECTION (Travelora-inspired outdoor composition) --}}
+{{-- HERO SECTION --}}
 <section class="relative overflow-hidden bg-slate-900">
     <img src="{{ asset('images/hero-outdoor.jpg') }}" alt="Perlengkapan Pendakian RioRentalOutdoor"
         class="absolute inset-0 w-full h-full object-cover object-right">
@@ -56,7 +56,7 @@
             <a href="{{ route('katalog.index') }}" class="px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                 Semua Alat
             </a>
-            @foreach($kategoriList->take(4) as $kat)
+            @foreach($kategoriList as $kat)
                 <a href="{{ route('katalog.index', ['kategori' => $kat->id_kategori]) }}" class="px-3.5 py-1.5 rounded-full text-slate-600 hover:bg-slate-100 transition">
                     {{ $kat->nama_kategori }}
                 </a>
@@ -66,7 +66,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
             <div class="lg:col-span-4">
                 <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1">Cari Perlengkapan</label>
-                <input type="text" name="search" placeholder="Contoh: Tenda Dome, Carrier 60L..."
+                <input type="text" name="search" placeholder="Contoh: Tenda Dome, Carrier Montana..."
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-600 outline-none text-sm font-medium">
             </div>
 
@@ -101,23 +101,24 @@
     </form>
 </section>
 
-{{-- KATEGORI POPULER (Portrait Photo Cards like Travelora) --}}
+{{-- KATEGORI POPULER --}}
 <section id="kategori" class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
     <div class="flex items-center justify-between mb-6">
         <div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kategori Populer</h2>
-            <p class="text-sm text-slate-500 mt-0.5">Pilih jenis perlengkapan outdoor sesuai kebutuhan perjalananmu</p>
+            <p class="text-sm text-slate-500 mt-0.5">Klik kategori untuk menampilkan peralatan sesuai bagiannya</p>
         </div>
         <a href="{{ route('katalog.index') }}" class="text-sm font-bold text-blue-600 hover:text-blue-700">Lihat Semua &rarr;</a>
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         @foreach($kategoriList as $kat)
+            @php $isCarrierCat = str_contains(strtolower($kat->nama_kategori), 'carrier'); @endphp
             <a href="{{ route('katalog.index', ['kategori' => $kat->id_kategori]) }}"
-                class="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-slate-200 block">
+                class="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-slate-200 block {{ $isCarrierCat ? 'bg-white' : '' }}">
                 <img src="{{ $kat->gambarUrl() }}" alt="{{ $kat->nama_kategori }}"
-                    class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/25 to-transparent"></div>
+                    class="w-full h-full {{ $isCarrierCat ? 'object-contain pt-2 pb-16 px-1 bg-white' : 'object-cover' }} group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/20 to-transparent"></div>
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-500 text-white shadow-sm">
                     {{ $kat->alat_outdoor_count }} Alat
                 </span>
@@ -132,7 +133,7 @@
     </div>
 </section>
 
-{{-- ALAT PILIHAN MINGGU INI (Split Banner + Cards like Travelora "Top Deals") --}}
+{{-- ALAT PILIHAN MINGGU INI --}}
 <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
     <div class="grid lg:grid-cols-12 gap-5 items-stretch">
         <div class="lg:col-span-4 relative rounded-2xl overflow-hidden bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-950 text-white p-7 flex flex-col justify-between min-h-[280px] shadow-md">
@@ -153,36 +154,13 @@
 
         <div class="lg:col-span-8 grid sm:grid-cols-3 gap-4">
             @foreach($alatUnggulan as $alat)
-                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between group">
-                    <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                        <img src="{{ $alat->gambarUrl() }}" alt="{{ $alat->nama_alat }}"
-                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white shadow-sm">
-                            {{ $alat->kategori->nama_kategori ?? 'Outdoor' }}
-                        </span>
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-sm leading-snug">{{ $alat->nama_alat }}</h3>
-                            <p class="text-xs text-slate-500 mt-1">Stok siap: <strong class="text-slate-700">{{ $alat->stok }} unit</strong></p>
-                        </div>
-                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-                            <div>
-                                <span class="text-[11px] text-slate-400 block">Tarif Sewa</span>
-                                <span class="text-base font-extrabold text-slate-900">Rp {{ number_format($alat->harga_per_hari, 0, ',', '.') }}<span class="text-xs font-normal text-slate-500">/hr</span></span>
-                            </div>
-                            <a href="{{ route('katalog.index', ['kategori' => $alat->id_kategori]) }}" class="text-xs font-bold text-blue-600 hover:text-blue-700">
-                                Detail &rarr;
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                <x-alat-card :alat="$alat" />
             @endforeach
         </div>
     </div>
 </section>
 
-{{-- TRUST BAR (5 Clean Features) --}}
+{{-- TRUST BAR --}}
 <section id="cara-sewa" class="max-w-7xl mx-auto px-4 sm:px-6 mt-12">
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
         @foreach([
@@ -205,50 +183,39 @@
     </div>
 </section>
 
-{{-- DAFTAR ALAT LENGKAP PREVIEW --}}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
-    <div class="flex items-center justify-between mb-6">
+{{-- KOLEKSI PERLENGKAPAN OUTDOOR PER BAGIAN / KATEGORI --}}
+<section id="koleksi" class="max-w-7xl mx-auto px-4 sm:px-6 mt-14 space-y-5">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Koleksi Perlengkapan Outdoor</h2>
-            <p class="text-sm text-slate-500 mt-0.5">Foto produk tersimpan rapi dan dapat diperbarui kapan saja</p>
+            <p class="text-sm text-slate-500 mt-0.5">Pilih tab kategori agar hanya peralatan pada bagian tersebut yang tampil</p>
         </div>
-        <a href="{{ route('katalog.index') }}" class="px-4 py-2 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition">
+        <a href="{{ route('katalog.index') }}" class="px-4 py-2 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition self-start md:self-auto">
             Buka Katalog Lengkap
         </a>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        @foreach($alatKatalogPreview as $alat)
-            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between group">
-                <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                    <img src="{{ $alat->gambarUrl() }}" alt="{{ $alat->nama_alat }}"
-                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute top-3 right-3">
-                        <x-status-badge :status="$alat->status" />
-                    </div>
-                </div>
-                <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-semibold text-blue-600">{{ $alat->kategori->nama_kategori ?? '-' }}</span>
-                        <h3 class="font-bold text-slate-900 text-base mt-0.5 leading-snug">{{ $alat->nama_alat }}</h3>
-                        <p class="text-xs text-slate-500 mt-1">Ketersediaan stok: <strong>{{ $alat->stok }} unit</strong></p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                        <div>
-                            <span class="text-[11px] text-slate-400 block">Tarif Sewa</span>
-                            <span class="text-lg font-extrabold text-slate-900">Rp {{ number_format($alat->harga_per_hari, 0, ',', '.') }}<span class="text-xs font-normal text-slate-500">/hari</span></span>
-                        </div>
-                        <a href="{{ route('katalog.index', ['kategori' => $alat->id_kategori]) }}" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
-                            Sewa Alat
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <div class="flex flex-wrap gap-2" id="homeCategoryTabs">
+        <button type="button" data-filter-kat="all"
+            class="px-4 py-2 rounded-full text-xs font-bold border border-blue-600 bg-blue-600 text-white transition">
+            Semua ({{ $alatKatalogAll->count() }})
+        </button>
+        @foreach($kategoriList as $kat)
+            <button type="button" data-filter-kat="{{ $kat->id_kategori }}"
+                class="px-4 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition">
+                {{ $kat->nama_kategori }} ({{ $kat->alat_outdoor_count }})
+            </button>
+        @endforeach
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="homeAlatGrid">
+        @foreach($alatKatalogAll as $alat)
+            <x-alat-card :alat="$alat" />
         @endforeach
     </div>
 </section>
 
-{{-- TESTIMONI & CTA CARD (Bottom Section like Travelora) --}}
+{{-- TESTIMONI & CTA CARD --}}
 <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
     <div class="grid lg:grid-cols-12 gap-5 items-stretch">
         <div class="lg:col-span-8 space-y-4">
@@ -256,7 +223,7 @@
             <div class="grid sm:grid-cols-3 gap-4">
                 @foreach([
                     ['Raka Pratama', 'Tenda dome 4P bersih dan waterproof saat hujan di Prau. Proses verifikasi KTP juga cepat.', 'RP'],
-                    ['Dina Lestari', 'Carrier 60L dan sleeping bag hangat banget. Booking dari rumah lalu tinggal ambil di basecamp.', 'DL'],
+                    ['Dina Lestari', 'Carrier Montana 60L warna Tosca nyaman dipakai dan sudah lengkap raincover. Booking cepat.', 'DL'],
                     ['Bagas Wibowo', 'Stok di web akurat sama yang di toko, harga jelas per hari tanpa biaya tersembunyi.', 'BW'],
                 ] as [$nama, $quote, $init])
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-xs">
@@ -296,4 +263,30 @@
         </div>
     </div>
 </section>
+
+@push('scripts')
+@include('partials.variant-switcher-script')
+<script>
+const filterButtons = document.querySelectorAll('[data-filter-kat]');
+const homeCards = document.querySelectorAll('#homeAlatGrid [data-alat-card]');
+
+filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const selected = btn.dataset.filterKat;
+
+        filterButtons.forEach(b => {
+            const active = b.dataset.filterKat === selected;
+            b.className = active
+                ? 'px-4 py-2 rounded-full text-xs font-bold border border-blue-600 bg-blue-600 text-white transition'
+                : 'px-4 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-blue-500 transition';
+        });
+
+        homeCards.forEach(card => {
+            const match = selected === 'all' || card.dataset.kategoriId === selected;
+            card.classList.toggle('hidden', !match);
+        });
+    });
+});
+</script>
+@endpush
 @endsection

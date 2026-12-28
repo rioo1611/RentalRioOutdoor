@@ -51,13 +51,18 @@
                 <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">Daftar Alat Disewa</h2>
                 <div class="divide-y divide-slate-100 text-sm">
                     @foreach($penyewaan->detailPenyewaan as $detail)
+                        @php $warnaSewa = session("sewa_warna.{$penyewaan->id_sewa}.{$detail->id_alat}"); @endphp
                         <div class="py-3 flex items-center justify-between gap-4">
                             <div class="flex items-center gap-3">
                                 @if($detail->alat)
-                                    <img src="{{ $detail->alat->gambarUrl() }}" alt="{{ $detail->alat->nama_alat }}" class="w-12 h-9 rounded-lg object-cover border border-slate-200 shrink-0">
+                                    <img src="{{ $detail->alat->gambarUrl($warnaSewa) }}" alt="{{ $detail->alat->nama_alat }}"
+                                        class="w-12 h-10 rounded-lg {{ $detail->alat->isStudioPhoto() ? 'object-contain bg-white p-0.5' : 'object-cover' }} border border-slate-200 shrink-0">
                                 @endif
                                 <div>
                                     <p class="font-bold text-slate-900">{{ $detail->alat->nama_alat ?? '-' }}</p>
+                                    @if($warnaSewa)
+                                        <span class="inline-block text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded my-0.5">Warna: {{ $warnaSewa }}</span>
+                                    @endif
                                     <p class="text-xs text-slate-500">
                                         {{ $detail->alat->kategori->nama_kategori ?? '-' }} • {{ $detail->jumlah }} unit × {{ $penyewaan->durasiHari() }} hari
                                     </p>

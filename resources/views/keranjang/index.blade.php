@@ -42,17 +42,31 @@
 
                     <div class="divide-y divide-slate-100">
                         @foreach($items as $item)
-                            @php $alat = $item['alat']; @endphp
+                            @php
+                                $alat = $item['alat'];
+                                $varianList = $alat->varianWarna();
+                                $warnaAktif = $item['warna'] ?? null;
+                            @endphp
                             <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <div class="flex items-start gap-3.5">
-                                    <img src="{{ $alat->gambarUrl() }}" alt="{{ $alat->nama_alat }}"
-                                        class="w-16 h-12 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-100">
+                                    <img src="{{ $alat->gambarUrl($warnaAktif) }}" alt="{{ $alat->nama_alat }}"
+                                        class="w-16 h-14 rounded-xl {{ $alat->isStudioPhoto() ? 'object-contain bg-white p-1' : 'object-cover bg-slate-100' }} border border-slate-200 shrink-0">
                                     <div>
                                         <span class="text-xs font-semibold text-blue-600">{{ $alat->kategori->nama_kategori ?? '-' }}</span>
                                         <h3 class="font-bold text-slate-900 text-sm">{{ $alat->nama_alat }}</h3>
                                         <p class="text-xs text-slate-500 mt-0.5">
                                             Rp {{ number_format($alat->harga_per_hari, 0, ',', '.') }}/hari • Stok: {{ $alat->stok }}
                                         </p>
+                                        @if(!empty($varianList))
+                                            <div class="mt-2 flex items-center gap-2">
+                                                <label class="text-xs text-slate-500">Warna:</label>
+                                                <select name="warna[{{ $alat->id_alat }}]" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800">
+                                                    @foreach($varianList as $v)
+                                                        <option value="{{ $v['nama'] }}" @selected($warnaAktif === $v['nama'])>{{ $v['nama'] }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        @endif
                                         @if(!$item['cukup'])
                                             <p class="text-xs font-bold text-red-600 mt-1">Stok tidak mencukupi!</p>
                                         @endif

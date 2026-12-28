@@ -122,9 +122,13 @@ class RentalFlowTest extends TestCase
         $this->post('/keranjang/tambah', [
             'id_alat' => $alatReady->id_alat,
             'jumlah' => 2,
+            'warna' => 'Tosca',
             'tgl_sewa' => $tglSewa,
             'tgl_kembali' => $tglKembali,
         ])->assertRedirect(route('keranjang.index'));
+
+        $this->get('/keranjang')->assertOk()->assertSee('Tosca');
+        $this->get('/katalog?kategori=' . $kat->id_kategori)->assertOk()->assertSee('Carrier 60L')->assertSee('Kuning')->assertSee('Dark Tosca');
 
         // 3. Checkout & upload KTP (2 hari x 2 unit x 35000 = 140000)
         $ktpFile = UploadedFile::fake()->image('ktp.jpg');

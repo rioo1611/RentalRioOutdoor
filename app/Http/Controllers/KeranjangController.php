@@ -22,6 +22,7 @@ class KeranjangController extends Controller
         $validated = $request->validate([
             'id_alat' => ['required', 'integer', 'exists:alat_outdoor,id_alat'],
             'jumlah' => ['required', 'integer', 'min:1'],
+            'warna' => ['nullable', 'string', 'max:40'],
             'tgl_sewa' => ['nullable', 'date', 'after_or_equal:today'],
             'tgl_kembali' => ['nullable', 'date'],
         ]);
@@ -47,6 +48,18 @@ class KeranjangController extends Controller
         $cart[$alat->id_alat] = $requestedQty;
         session(['cart' => $cart]);
 
+        $varianList = $alat->varianWarna();
+        if (! empty($varianList)) {
+            $chosen = trim((string) ($validated['warna'] ?? ''));
+            $validNames = array_column($varianList, 'nama');
+            if (! in_array($chosen, $validNames, true)) {
+                $chosen = $validNames[0];
+            }
+            $variants = session('cart_variants', []);
+            $variants[$alat->id_alat] = $chosen;
+            session(['cart_variants' => $variants]);
+        }
+
         if (! empty($validated['tgl_sewa']) && ! empty($validated['tgl_kembali'])) {
             $tglSewa = $validated['tgl_sewa'];
             $tglKembali = strtotime($validated['tgl_kembali']) >= strtotime($tglSewa)
@@ -59,9 +72,13 @@ class KeranjangController extends Controller
             ]]);
         }
 
+        $warnaMsg = session("cart_variants.{$alat->id_alat}")
+            ? ' (Warna: ' . session("cart_variants.{$alat->id_alat}") . ')'
+            : '';
+
         return redirect()
             ->route('keranjang.index')
-            ->with('success', "\"{$alat->nama_alat}\" berhasil ditambahkan ke keranjang.");
+            ->with('success', "\"{$alat->nama_alat}\"{$warnaMsg} berhasil ditambahkan ke keranjang.");
     }
 
     public function update(Request $request): RedirectResponse
@@ -71,6 +88,8 @@ class KeranjangController extends Controller
             'tgl_kembali' => ['required', 'date', 'after_or_equal:tgl_sewa'],
             'jumlah' => ['array'],
             'jumlah.*' => ['integer', 'min:1'],
+            'warna' => ['array'],
+            'warna.*' => ['nullable', 'string', 'max:40'],
         ], [
             'tgl_sewa.after_or_equal' => 'Tanggal sewa tidak boleh di masa lalu.',
             'tgl_kembali.after_or_equal' => 'Tanggal kembali harus sama atau setelah tanggal sewa.',
@@ -82,6 +101,7 @@ class KeranjangController extends Controller
         ]]);
 
         $cart = session('cart', []);
+        $variants = session('cart_variants', []);
         $warnings = [];
 
         foreach ($validated['jumlah'] ?? [] as $idAlat => $qty) {
@@ -92,7 +112,7 @@ class KeranjangController extends Controller
 
             $alat = AlatOutdoor::find($idAlat);
             if (! $alat || ! $alat->isAvailable()) {
-                unset($cart[$idAlat]);
+                unset($cart[$idAlat], $variants[$idAlat]);
                 $warnings[] = 'Sebagian alat dihapus karena stok sudah habis.';
                 continue;
             }
@@ -103,9 +123,18 @@ class KeranjangController extends Controller
             } else {
                 $cart[$idAlat] = (int) $qty;
             }
+
+            $varianList = $alat->varianWarna();
+            if (! empty($varianList) && isset($validated['warna'][$idAlat])) {
+                $validNames = array_column($varianList, 'nama');
+                $chosen = (string) $validated['warna'][$idAlat];
+                if (in_array($chosen, $validNames, true)) {
+                    $variants[$idAlat] = $chosen;
+                }
+            }
         }
 
-        session(['cart' => $cart]);
+        session(['cart' => $cart, 'cart_variants' => $variants]);
 
         $redirect = redirect()->route('keranjang.index')->with('success', 'Keranjang dan tanggal sewa diperbarui.');
         if (! empty($warnings)) {
@@ -118,8 +147,9 @@ class KeranjangController extends Controller
     public function hapus(int $id_alat): RedirectResponse
     {
         $cart = session('cart', []);
-        unset($cart[$id_alat]);
-        session(['cart' => $cart]);
+        $variants = session('cart_variants', []);
+        unset($cart[$id_alat], $variants[$id_alat]);
+        session(['cart' => $cart, 'cart_variants' => $variants]);
 
         return redirect()->route('keranjang.index')->with('success', 'Alat dihapus dari keranjang.');
     }
@@ -127,6 +157,7 @@ class KeranjangController extends Controller
     public function buildCartSummary(): array
     {
         $cart = session('cart', []);
+        $variants = session('cart_variants', []);
         $dates = session('cart_dates', [
             'tgl_sewa' => now()->toDateString(),
             'tgl_kembali' => now()->addDays(2)->toDateString(),
@@ -159,9 +190,13 @@ class KeranjangController extends Controller
             $subtotal = $alat->harga_per_hari * (int) $jumlah * $durasi;
             $totalHarga += $subtotal;
 
+            $varianList = $alat->varianWarna();
+            $warna = $variants[$idAlat] ?? ($varianList[0]['nama'] ?? null);
+
             $items[] = [
                 'alat' => $alat,
                 'jumlah' => (int) $jumlah,
+                'warna' => $warna,
                 'subtotal' => $subtotal,
                 'cukup' => $cukup,
             ];

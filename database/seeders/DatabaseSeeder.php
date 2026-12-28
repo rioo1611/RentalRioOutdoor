@@ -72,7 +72,7 @@ class DatabaseSeeder extends Seeder
 
         $carrier60 = AlatOutdoor::create([
             'id_kategori' => $katCarrier->id_kategori,
-            'nama_alat' => 'Carrier Gunung 60L + Raincover',
+            'nama_alat' => 'Carrier Arei Montana 60L + Raincover',
             'harga_per_hari' => 35000,
             'stok' => 7,
             'status' => 'Tersedia',

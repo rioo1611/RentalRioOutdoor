@@ -7,7 +7,7 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
             <h1 class="text-2xl font-extrabold text-slate-900">Katalog Alat Outdoor</h1>
-            <p class="text-sm text-slate-500">Pilih alat serta tanggal sewa, lalu tambahkan ke keranjang jika stok tersedia.</p>
+            <p class="text-sm text-slate-500">Pilih alat, warna varian (jika tersedia), serta tanggal sewa, lalu tambahkan ke keranjang.</p>
         </div>
         @auth
             @if(auth()->user()->isPelanggan())
@@ -16,6 +16,19 @@
                 </a>
             @endif
         @endauth
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+        <a href="{{ route('katalog.index', array_filter(['search' => $search, 'tgl_sewa' => $tglSewa, 'tgl_kembali' => $tglKembali])) }}"
+            class="px-4 py-2 rounded-full text-xs font-bold border transition {{ empty($idKategori) ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-500' }}">
+            Semua Kategori
+        </a>
+        @foreach($kategoriList as $kat)
+            <a href="{{ route('katalog.index', array_filter(['kategori' => $kat->id_kategori, 'search' => $search, 'tgl_sewa' => $tglSewa, 'tgl_kembali' => $tglKembali])) }}"
+                class="px-4 py-2 rounded-full text-xs font-bold border transition {{ (string)$idKategori === (string)$kat->id_kategori ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-500' }}">
+                {{ $kat->nama_kategori }}
+            </a>
+        @endforeach
     </div>
 
     <form method="GET" action="{{ route('katalog.index') }}" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs grid sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
@@ -67,77 +80,20 @@
     @else
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             @foreach($alatList as $alat)
-                @php
-                    $tersedia = $alat->isAvailable();
-                    $estimasiSubtotal = $alat->harga_per_hari * $durasi;
-                @endphp
-                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between group {{ $tersedia ? '' : 'opacity-85' }}">
-                    <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                        <img src="{{ $alat->gambarUrl() }}" alt="{{ $alat->nama_alat }}"
-                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/95 text-slate-800 shadow-xs">
-                            {{ $alat->kategori->nama_kategori ?? '-' }}
-                        </span>
-                        <div class="absolute top-3 right-3">
-                            <x-status-badge :status="$alat->status" />
-                        </div>
-                    </div>
-
-                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-                        <div>
-                            <h2 class="font-bold text-slate-900 text-base leading-snug">{{ $alat->nama_alat }}</h2>
-                            <p class="text-xs mt-1 {{ $alat->stok > 0 ? 'text-slate-500' : 'text-red-600 font-semibold' }}">
-                                Stok tersedia: <strong>{{ $alat->stok }} unit</strong>
-                            </p>
-                        </div>
-
-                        <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 flex items-center justify-between text-sm">
-                            <div>
-                                <span class="text-[11px] text-slate-400 block">Harga / hari</span>
-                                <span class="font-extrabold text-slate-900">Rp {{ number_format($alat->harga_per_hari, 0, ',', '.') }}</span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-[11px] text-slate-400 block">Estimasi {{ $durasi }} hari</span>
-                                <span class="font-bold text-blue-700">Rp {{ number_format($estimasiSubtotal, 0, ',', '.') }}</span>
-                            </div>
-                        </div>
-
-                        @if($tersedia)
-                            @auth
-                                @if(auth()->user()->isPelanggan())
-                                    <form action="{{ route('keranjang.tambah') }}" method="POST" class="flex items-center gap-2">
-                                        @csrf
-                                        <input type="hidden" name="id_alat" value="{{ $alat->id_alat }}">
-                                        <input type="hidden" name="tgl_sewa" value="{{ $tglSewa }}" class="sync-tgl-sewa">
-                                        <input type="hidden" name="tgl_kembali" value="{{ $tglKembali }}" class="sync-tgl-kembali">
-                                        <input type="number" name="jumlah" value="1" min="1" max="{{ $alat->stok }}"
-                                            class="w-16 px-2.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-center focus:border-blue-600 outline-none">
-                                        <button type="submit" class="flex-1 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">
-                                            + Keranjang
-                                        </button>
-                                    </form>
-                                @else
-                                    <a href="{{ route('admin.alat.edit', $alat->id_alat) }}" class="w-full text-center px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-xs font-bold">
-                                        Edit Data Alat
-                                    </a>
-                                @endif
-                            @else
-                                <a href="{{ route('login') }}" class="w-full text-center px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">
-                                    Login untuk Menyewa
-                                </a>
-                            @endauth
-                        @else
-                            <button type="button" disabled class="w-full px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 text-sm font-bold cursor-not-allowed">
-                                Stok Tidak Tersedia
-                            </button>
-                        @endif
-                    </div>
-                </div>
+                <x-alat-card
+                    :alat="$alat"
+                    :durasi="$durasi"
+                    :tgl-sewa="$tglSewa"
+                    :tgl-kembali="$tglKembali"
+                    :show-durasi-estimasi="true"
+                />
             @endforeach
         </div>
     @endif
 </div>
 
+@push('scripts')
+@include('partials.variant-switcher-script')
 <script>
 const tglSewaInput = document.getElementById('filter_tgl_sewa');
 const tglKembaliInput = document.getElementById('filter_tgl_kembali');
@@ -154,4 +110,5 @@ if (tglSewaInput && tglKembaliInput) {
     tglKembaliInput.addEventListener('change', syncDates);
 }
 </script>
+@endpush
 @endsection

@@ -124,7 +124,11 @@ class PenyewaanController extends Controller
             return redirect()->route('keranjang.index')->with('error', $e->getMessage());
         }
 
-        session()->forget(['cart', 'cart_dates']);
+        if (! empty($variants = session('cart_variants', []))) {
+            session(["sewa_warna.{$penyewaan->id_sewa}" => $variants]);
+        }
+
+        session()->forget(['cart', 'cart_dates', 'cart_variants']);
 
         return redirect()
             ->route('pembayaran.form', $penyewaan->id_sewa)
