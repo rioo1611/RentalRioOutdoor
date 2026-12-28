@@ -58,4 +58,36 @@ class AlatOutdoor extends Model
 
         $this->save();
     }
+
+    public function gambarUrl(): string
+    {
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+            $custom = "images/alat/{$this->id_alat}.{$ext}";
+            if (is_file(public_path($custom))) {
+                return asset($custom);
+            }
+        }
+
+        $nama = strtolower($this->nama_alat ?? '');
+        $keywordMap = [
+            'flysheet' => 'images/alat/flysheet.jpg',
+            'hammock' => 'images/alat/hammock.jpg',
+            'daypack' => 'images/alat/daypack.jpg',
+            'ultralight' => 'images/alat/tenda-2p.jpg',
+            '2p' => 'images/alat/tenda-2p.jpg',
+        ];
+
+        foreach ($keywordMap as $keyword => $path) {
+            if (str_contains($nama, $keyword) && is_file(public_path($path))) {
+                return asset($path);
+            }
+        }
+
+        if ($this->relationLoaded('kategori') && $this->kategori) {
+            return $this->kategori->gambarUrl();
+        }
+
+        $kategori = $this->kategori()->first();
+        return $kategori ? $kategori->gambarUrl() : asset('images/hero-outdoor.jpg');
+    }
 }

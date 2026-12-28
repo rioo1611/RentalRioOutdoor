@@ -12,17 +12,28 @@ class KatalogController extends Controller
 {
     public function home(): View
     {
-        $kategoriList = Kategori::withCount('alatOutdoor')->orderBy('nama_kategori')->get();
+        $kategoriList = Kategori::withCount('alatOutdoor')
+            ->withMin('alatOutdoor', 'harga_per_hari')
+            ->orderBy('id_kategori')
+            ->get();
+
         $alatUnggulan = AlatOutdoor::with('kategori')
-            ->orderByDesc('stok')
-            ->orderBy('nama_alat')
+            ->where('status', 'Tersedia')
+            ->where('stok', '>', 0)
+            ->orderByDesc('harga_per_hari')
+            ->take(3)
+            ->get();
+
+        $alatKatalogPreview = AlatOutdoor::with('kategori')
+            ->orderByRaw("CASE WHEN status = 'Tersedia' AND stok > 0 THEN 0 ELSE 1 END")
+            ->orderBy('id_alat')
             ->take(6)
             ->get();
 
         $totalAlat = AlatOutdoor::count();
         $totalTersedia = AlatOutdoor::where('status', 'Tersedia')->where('stok', '>', 0)->count();
 
-        return view('home', compact('kategoriList', 'alatUnggulan', 'totalAlat', 'totalTersedia'));
+        return view('home', compact('kategoriList', 'alatUnggulan', 'alatKatalogPreview', 'totalAlat', 'totalTersedia'));
     }
 
     public function index(Request $request): View
