@@ -28,7 +28,7 @@ class RentalFlowTest extends TestCase
         ]);
 
         $this->get('/')->assertOk()->assertSee('RioRentalOutdoor');
-        $this->get('/katalog')->assertOk()->assertSee('Tenda Dome 4P');
+        $this->get('/katalog')->assertOk()->assertSee('Tenda Dome 4P')->assertSee('Hijau Olive')->assertSee('Putih Abu')->assertSee('Oranye Biru');
     }
 
     public function test_registration_login_and_role_redirects(): void

@@ -67,17 +67,22 @@ class AlatOutdoor extends Model
     public function varianWarna(): array
     {
         $nama = strtolower($this->nama_alat ?? '');
+        $candidates = [];
 
-        if (! str_contains($nama, 'carrier')) {
-            return [];
+        if (str_contains($nama, 'carrier')) {
+            $candidates = [
+                ['nama' => 'Kuning', 'hex' => '#BDB74E', 'path' => 'images/alat/carrier-kuning.jpg'],
+                ['nama' => 'Hitam', 'hex' => '#1F2937', 'path' => 'images/alat/carrier-hitam.jpg'],
+                ['nama' => 'Tosca', 'hex' => '#497B90', 'path' => 'images/alat/carrier-tosca.jpg'],
+                ['nama' => 'Dark Tosca', 'hex' => '#2E6075', 'path' => 'images/alat/carrier-dark-tosca.jpg'],
+            ];
+        } elseif (str_contains($nama, 'tenda') && ! str_contains($nama, 'lampu')) {
+            $candidates = [
+                ['nama' => 'Hijau Olive', 'hex' => '#5C6450', 'path' => 'images/alat/tenda-olive.jpg'],
+                ['nama' => 'Putih Abu', 'hex' => '#D1D5DB', 'path' => 'images/alat/tenda-putih.png'],
+                ['nama' => 'Oranye Biru', 'hex' => '#F97316', 'path' => 'images/alat/tenda-oranye.jpg'],
+            ];
         }
-
-        $candidates = [
-            ['nama' => 'Kuning', 'hex' => '#BDB74E', 'path' => 'images/alat/carrier-kuning.jpg'],
-            ['nama' => 'Hitam', 'hex' => '#1F2937', 'path' => 'images/alat/carrier-hitam.jpg'],
-            ['nama' => 'Tosca', 'hex' => '#497B90', 'path' => 'images/alat/carrier-tosca.jpg'],
-            ['nama' => 'Dark Tosca', 'hex' => '#2E6075', 'path' => 'images/alat/carrier-dark-tosca.jpg'],
-        ];
 
         $result = [];
         foreach ($candidates as $item) {
@@ -97,7 +102,14 @@ class AlatOutdoor extends Model
     {
         $nama = strtolower($this->nama_alat ?? '');
 
-        return str_contains($nama, 'carrier') || str_contains($nama, 'daypack');
+        return str_contains($nama, 'carrier')
+            || str_contains($nama, 'daypack')
+            || (str_contains($nama, 'tenda') && ! str_contains($nama, 'lampu'));
+    }
+
+    public function hasSpecSheet(): bool
+    {
+        return str_contains(strtolower($this->nama_alat ?? ''), 'carrier');
     }
 
     public function gambarUrl(?string $warna = null): string
@@ -127,8 +139,6 @@ class AlatOutdoor extends Model
             'flysheet' => 'images/alat/flysheet.jpg',
             'hammock' => 'images/alat/hammock.jpg',
             'daypack' => 'images/alat/daypack.jpg',
-            'ultralight' => 'images/alat/tenda-2p.jpg',
-            '2p' => 'images/alat/tenda-2p.jpg',
         ];
 
         foreach ($keywordMap as $keyword => $path) {

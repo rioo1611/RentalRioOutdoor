@@ -32,7 +32,7 @@ CREATE TABLE `alat_outdoor` (
   PRIMARY KEY (`id_alat`),
   KEY `alat_outdoor_id_kategori_foreign` (`id_kategori`),
   CONSTRAINT `alat_outdoor_id_kategori_foreign` FOREIGN KEY (`id_kategori`) REFERENCES `kategori` (`id_kategori`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -41,7 +41,7 @@ CREATE TABLE `alat_outdoor` (
 
 LOCK TABLES `alat_outdoor` WRITE;
 /*!40000 ALTER TABLE `alat_outdoor` DISABLE KEYS */;
-INSERT INTO `alat_outdoor` VALUES (1,1,'Tenda Dome Waterproof Kapasitas 4 Orang',55000,6,'Tersedia'),(2,1,'Tenda Ultralight Double Layer 2P',40000,5,'Tersedia'),(3,1,'Flysheet Anti UV 3x4 Meter + Tiang',25000,8,'Tersedia'),(4,2,'Carrier Arei Montana 60L + Raincover',35000,7,'Tersedia'),(5,2,'Daypack Summit 25L Waterproof',20000,10,'Tersedia'),(6,3,'Sleeping Bag Polar Bulu Hangat',18000,12,'Tersedia'),(7,3,'Matras Foil Aluminium Thermal',8000,15,'Tersedia'),(8,3,'Hammock Double + Tali Webbing',15000,0,'Habis'),(9,4,'Kompor Portable Mini Windproof',15000,9,'Tersedia'),(10,4,'Nesting Cooking Set 3 Susun',15000,8,'Tersedia'),(11,5,'Headlamp LED Rechargeable 800 Lumens',12000,14,'Tersedia'),(12,5,'Lampu Tenda Camping Solar & USB',10000,11,'Tersedia');
+INSERT INTO `alat_outdoor` VALUES (1,1,'Tenda Dome Waterproof Kapasitas 4 Orang',55000,11,'Tersedia'),(2,1,'Flysheet Anti UV 3x4 Meter + Tiang',25000,8,'Tersedia'),(3,2,'Carrier Arei Montana 60L + Raincover',35000,7,'Tersedia'),(4,2,'Daypack Summit 25L Waterproof',20000,10,'Tersedia'),(5,3,'Sleeping Bag Polar Bulu Hangat',18000,12,'Tersedia'),(6,3,'Matras Foil Aluminium Thermal',8000,15,'Tersedia'),(7,3,'Hammock Double + Tali Webbing',15000,0,'Habis'),(8,4,'Kompor Portable Mini Windproof',15000,9,'Tersedia'),(9,4,'Nesting Cooking Set 3 Susun',15000,8,'Tersedia'),(10,5,'Headlamp LED Rechargeable 800 Lumens',12000,14,'Tersedia'),(11,5,'Lampu Tenda Camping Solar & USB',10000,11,'Tersedia');
 /*!40000 ALTER TABLE `alat_outdoor` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -72,7 +72,7 @@ CREATE TABLE `detail_penyewaan` (
 
 LOCK TABLES `detail_penyewaan` WRITE;
 /*!40000 ALTER TABLE `detail_penyewaan` DISABLE KEYS */;
-INSERT INTO `detail_penyewaan` VALUES (1,1,1,1,110000),(2,1,4,1,70000),(3,1,6,1,36000),(4,2,2,1,80000),(5,2,9,1,30000);
+INSERT INTO `detail_penyewaan` VALUES (1,1,1,1,110000),(2,1,3,1,70000),(3,1,5,1,36000),(4,2,1,1,110000),(5,2,8,1,30000);
 /*!40000 ALTER TABLE `detail_penyewaan` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -180,7 +180,7 @@ CREATE TABLE `pengembalian` (
 
 LOCK TABLES `pengembalian` WRITE;
 /*!40000 ALTER TABLE `pengembalian` DISABLE KEYS */;
-INSERT INTO `pengembalian` VALUES (1,1,'2026-12-23','Aman & Tepat Waktu',0);
+INSERT INTO `pengembalian` VALUES (1,1,'2026-12-24','Aman & Tepat Waktu',0);
 /*!40000 ALTER TABLE `pengembalian` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -211,7 +211,7 @@ CREATE TABLE `penyewaan` (
 
 LOCK TABLES `penyewaan` WRITE;
 /*!40000 ALTER TABLE `penyewaan` DISABLE KEYS */;
-INSERT INTO `penyewaan` VALUES (1,2,'2026-12-21','2026-12-23',216000,'ktp/sample-ktp.svg','Selesai'),(2,3,'2026-12-29','2026-12-31',110000,'ktp/sample-ktp.svg','Menunggu Verifikasi');
+INSERT INTO `penyewaan` VALUES (1,2,'2026-12-22','2026-12-24',216000,'ktp/sample-ktp.svg','Selesai'),(2,3,'2026-12-30','2027-01-01',140000,'ktp/sample-ktp.svg','Menunggu Verifikasi');
 /*!40000 ALTER TABLE `penyewaan` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -240,7 +240,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Admin RioRental','admin@riorental.com','$2y$12$uhe.mdchcv5BBc7dSdP6LubeVNRMJRIiZPSZ280PZiaOiB71x6nd6','081234567890','admin'),(2,'Rio Saputra','rio@riorental.com','$2y$12$gD6KrETOcN5tVzZUl1W1b.FiIPiBU/YumQ5RmhG4WGpzfz4FuzhSq','081298765432','pelanggan'),(3,'Siti Nurhaliza','siti@riorental.com','$2y$12$yU82sUD9e4VjiQvoFQAuXeoYlrU18dRSADOmOuYj4ugHrZ0.9Ow36','085611223344','pelanggan');
+INSERT INTO `users` VALUES (1,'Admin RioRental','admin@riorental.com','$2y$12$K8mXakhjt.LZaCfQpGVRPeq1Gv4TSj9V887sIwBCbtK19/RSzcU2C','081234567890','admin'),(2,'Rio Saputra','rio@riorental.com','$2y$12$7Owvi7/Yqz0zkwXfpf7t6O08QpZlPEXd5BhyOPbWzWUI/Kx4DSMHS','081298765432','pelanggan'),(3,'Siti Nurhaliza','siti@riorental.com','$2y$12$hBp81Ehpkgw2sBuVKQ1xoOwU7Xu0hIOsQ2f25lehExHht8bQMi9Jy','085611223344','pelanggan');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -253,4 +253,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-28 11:52:13
+-- Dump completed on 2026-12-29  9:45:00

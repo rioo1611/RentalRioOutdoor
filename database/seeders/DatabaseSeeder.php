@@ -50,15 +50,7 @@ class DatabaseSeeder extends Seeder
             'id_kategori' => $katTenda->id_kategori,
             'nama_alat' => 'Tenda Dome Waterproof Kapasitas 4 Orang',
             'harga_per_hari' => 55000,
-            'stok' => 6,
-            'status' => 'Tersedia',
-        ]);
-
-        $tenda2p = AlatOutdoor::create([
-            'id_kategori' => $katTenda->id_kategori,
-            'nama_alat' => 'Tenda Ultralight Double Layer 2P',
-            'harga_per_hari' => 40000,
-            'stok' => 5,
+            'stok' => 11,
             'status' => 'Tersedia',
         ]);
 
@@ -190,16 +182,16 @@ class DatabaseSeeder extends Seeder
             'id_user' => $pelanggan2->id_user,
             'tgl_sewa' => now()->addDays(1)->toDateString(),
             'tgl_kembali' => now()->addDays(3)->toDateString(),
-            'total_harga' => (40000 + 15000) * 2,
+            'total_harga' => (55000 + 15000) * 2,
             'foto_ktp' => 'ktp/sample-ktp.svg',
             'status_sewa' => 'Menunggu Verifikasi',
         ]);
 
         DetailPenyewaan::create([
             'id_sewa' => $sewa2->id_sewa,
-            'id_alat' => $tenda2p->id_alat,
+            'id_alat' => $tenda4p->id_alat,
             'jumlah' => 1,
-            'subtotal' => 40000 * 2,
+            'subtotal' => 55000 * 2,
         ]);
         DetailPenyewaan::create([
             'id_sewa' => $sewa2->id_sewa,

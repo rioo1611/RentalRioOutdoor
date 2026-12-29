@@ -46,10 +46,12 @@
                 <div class="pt-2 border-t border-slate-100 space-y-2">
                     <div class="flex items-center justify-between text-xs">
                         <span class="text-slate-500">Pilihan Warna: <strong data-warna-label class="text-slate-900">{{ $activeWarna }}</strong></span>
-                        <button type="button" data-spec-btn data-spec-img="{{ $alat->kategori?->gambarUrl() ?? asset('images/kategori/carrier.jpg') }}"
-                            class="text-[11px] font-semibold text-blue-600 hover:underline">
-                            Lihat Semua &amp; Spek
-                        </button>
+                        @if($alat->hasSpecSheet())
+                            <button type="button" data-spec-btn data-spec-img="{{ $alat->kategori?->gambarUrl() ?? asset('images/kategori/carrier.jpg') }}"
+                                class="text-[11px] font-semibold text-blue-600 hover:underline">
+                                Lihat Semua &amp; Spek
+                            </button>
+                        @endif
                     </div>
                     <div class="flex flex-wrap gap-1.5">
                         @foreach($varianList as $varian)
