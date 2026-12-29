@@ -39,6 +39,8 @@ class Kategori extends Model
             'tracking' => 'images/kategori/tracking-pole.jpg',
             'trekking' => 'images/kategori/tracking-pole.jpg',
             'pole' => 'images/kategori/tracking-pole.jpg',
+            'jaket' => 'images/kategori/jaket.jpg',
+            'gorpcore' => 'images/kategori/jaket.jpg',
             'sleeping' => 'images/kategori/sleeping.jpg',
             'masak' => 'images/kategori/masak.jpg',
             'logistik' => 'images/kategori/masak.jpg',

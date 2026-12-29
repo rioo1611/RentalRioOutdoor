@@ -270,5 +270,23 @@ class RentalFlowTest extends TestCase
             ->assertSee('Kuning Biru')
             ->assertSee('Hitam')
             ->assertSee('Abu Merah');
+
+        $katJaket = Kategori::create(['nama_kategori' => 'Jaket Gunung']);
+        AlatOutdoor::create([
+            'id_kategori' => $katJaket->id_kategori,
+            'nama_alat' => 'Jaket Gunung Gorpcore Credifox',
+            'harga_per_hari' => 30000,
+            'stok' => 10,
+            'status' => 'Tersedia',
+        ]);
+
+        $this->get('/katalog?kategori=' . $katJaket->id_kategori)
+            ->assertOk()
+            ->assertSee('Jaket Gunung Gorpcore Credifox')
+            ->assertSee('Hitam')
+            ->assertSee('Navy')
+            ->assertSee('Tosca')
+            ->assertSee('Olive Coklat')
+            ->assertSee('Abu Slate');
     }
 }

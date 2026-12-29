@@ -16,7 +16,7 @@
                 Sewa Alat <span class="text-orange-500 italic">Siap Pakai</span>
             </h1>
             <p class="text-slate-600 text-base sm:text-lg max-w-xl leading-relaxed">
-                Temukan tenda dome waterproof, flysheet, carrier gunung, sepatu gunung, hingga tracking pole terawat dengan harga sewa harian yang jelas.
+                Temukan tenda dome waterproof, carrier gunung, sepatu gunung, tracking pole, hingga jaket gorpcore terawat dengan harga sewa harian yang jelas.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -127,7 +127,8 @@
                 $isPosterCat = str_contains($katLower, 'carrier')
                     || str_contains($katLower, 'sepatu')
                     || str_contains($katLower, 'tracking')
-                    || str_contains($katLower, 'pole');
+                    || str_contains($katLower, 'pole')
+                    || str_contains($katLower, 'jaket');
             @endphp
             <a href="{{ route('katalog.index', ['kategori' => $kat->id_kategori]) }}"
                 class="group relative {{ $katCount <= 3 ? 'aspect-[4/3]' : 'aspect-[3/4]' }} rounded-2xl overflow-hidden shadow-sm border border-slate-200 block {{ $isPosterCat ? 'bg-white' : '' }}">

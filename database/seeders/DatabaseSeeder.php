@@ -44,6 +44,7 @@ class DatabaseSeeder extends Seeder
         $katCarrier = Kategori::create(['nama_kategori' => 'Tas Carrier & Daypack']);
         $katSepatu = Kategori::create(['nama_kategori' => 'Sepatu Gunung']);
         $katTracking = Kategori::create(['nama_kategori' => 'Tracking Pole']);
+        $katJaket = Kategori::create(['nama_kategori' => 'Jaket Gunung']);
 
         $tenda4p = AlatOutdoor::create([
             'id_kategori' => $katTenda->id_kategori,
@@ -90,6 +91,14 @@ class DatabaseSeeder extends Seeder
             'nama_alat' => 'Tracking Pole Gunung Adjustable',
             'harga_per_hari' => 15000,
             'stok' => 12,
+            'status' => 'Tersedia',
+        ]);
+
+        AlatOutdoor::create([
+            'id_kategori' => $katJaket->id_kategori,
+            'nama_alat' => 'Jaket Gunung Gorpcore Credifox',
+            'harga_per_hari' => 30000,
+            'stok' => 10,
             'status' => 'Tersedia',
         ]);
 

@@ -94,6 +94,14 @@ class AlatOutdoor extends Model
                 ['nama' => 'Hitam', 'hex' => '#1F2937', 'path' => 'images/alat/tracking-hitam.png'],
                 ['nama' => 'Abu Merah', 'hex' => '#64748B', 'path' => 'images/alat/tracking-abu.jpg'],
             ];
+        } elseif (str_contains($nama, 'jaket') || str_contains($nama, 'gorpcore')) {
+            $candidates = [
+                ['nama' => 'Hitam', 'hex' => '#1F2937', 'path' => 'images/alat/jaket-hitam.jpg'],
+                ['nama' => 'Navy', 'hex' => '#1E3A5F', 'path' => 'images/alat/jaket-navy.jpg'],
+                ['nama' => 'Tosca', 'hex' => '#0D748B', 'path' => 'images/alat/jaket-tosca.jpg'],
+                ['nama' => 'Olive Coklat', 'hex' => '#6B5B35', 'path' => 'images/alat/jaket-olive.jpg'],
+                ['nama' => 'Abu Slate', 'hex' => '#334155', 'path' => 'images/alat/jaket-slate.jpg'],
+            ];
         }
 
         $result = [];
@@ -121,6 +129,8 @@ class AlatOutdoor extends Model
             || str_contains($nama, 'tracking')
             || str_contains($nama, 'trekking')
             || str_contains($nama, 'pole')
+            || str_contains($nama, 'jaket')
+            || str_contains($nama, 'gorpcore')
             || (str_contains($nama, 'tenda') && ! str_contains($nama, 'lampu'));
     }
 
