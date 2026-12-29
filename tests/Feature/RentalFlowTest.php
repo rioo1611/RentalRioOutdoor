@@ -254,5 +254,21 @@ class RentalFlowTest extends TestCase
             ->assertSee('Khaky')
             ->assertSee('Brown')
             ->assertSee('Grey');
+
+        $katPole = Kategori::create(['nama_kategori' => 'Tracking Pole']);
+        AlatOutdoor::create([
+            'id_kategori' => $katPole->id_kategori,
+            'nama_alat' => 'Tracking Pole Gunung Adjustable',
+            'harga_per_hari' => 15000,
+            'stok' => 12,
+            'status' => 'Tersedia',
+        ]);
+
+        $this->get('/katalog?kategori=' . $katPole->id_kategori)
+            ->assertOk()
+            ->assertSee('Tracking Pole Gunung Adjustable')
+            ->assertSee('Kuning Biru')
+            ->assertSee('Hitam')
+            ->assertSee('Abu Merah');
     }
 }

@@ -32,7 +32,7 @@ CREATE TABLE `alat_outdoor` (
   PRIMARY KEY (`id_alat`),
   KEY `alat_outdoor_id_kategori_foreign` (`id_kategori`),
   CONSTRAINT `alat_outdoor_id_kategori_foreign` FOREIGN KEY (`id_kategori`) REFERENCES `kategori` (`id_kategori`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -41,7 +41,7 @@ CREATE TABLE `alat_outdoor` (
 
 LOCK TABLES `alat_outdoor` WRITE;
 /*!40000 ALTER TABLE `alat_outdoor` DISABLE KEYS */;
-INSERT INTO `alat_outdoor` VALUES (1,1,'Tenda Dome Waterproof Kapasitas 4 Orang',55000,11,'Tersedia'),(2,1,'Flysheet Anti UV 3x4 Meter + Tiang',25000,8,'Tersedia'),(3,2,'Carrier Arei Montana 60L + Raincover',35000,7,'Tersedia'),(4,2,'Daypack Summit 25L Waterproof',20000,10,'Tersedia'),(5,3,'Sepatu Gunung Pria Bourderis Arei Outdoorgear',40000,9,'Tersedia');
+INSERT INTO `alat_outdoor` VALUES (1,1,'Tenda Dome Waterproof Kapasitas 4 Orang',55000,11,'Tersedia'),(2,1,'Flysheet Anti UV 3x4 Meter + Tiang',25000,8,'Tersedia'),(3,2,'Carrier Arei Montana 60L + Raincover',35000,7,'Tersedia'),(4,2,'Daypack Summit 25L Waterproof',20000,10,'Tersedia'),(5,3,'Sepatu Gunung Pria Bourderis Arei Outdoorgear',40000,9,'Tersedia'),(6,4,'Tracking Pole Gunung Adjustable',15000,12,'Tersedia');
 /*!40000 ALTER TABLE `alat_outdoor` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -88,7 +88,7 @@ CREATE TABLE `kategori` (
   `nama_kategori` varchar(100) NOT NULL,
   PRIMARY KEY (`id_kategori`),
   UNIQUE KEY `kategori_nama_kategori_unique` (`nama_kategori`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -97,7 +97,7 @@ CREATE TABLE `kategori` (
 
 LOCK TABLES `kategori` WRITE;
 /*!40000 ALTER TABLE `kategori` DISABLE KEYS */;
-INSERT INTO `kategori` VALUES (3,'Sepatu Gunung'),(2,'Tas Carrier & Daypack'),(1,'Tenda & Shelter');
+INSERT INTO `kategori` VALUES (3,'Sepatu Gunung'),(2,'Tas Carrier & Daypack'),(1,'Tenda & Shelter'),(4,'Tracking Pole');
 /*!40000 ALTER TABLE `kategori` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -240,7 +240,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Admin RioRental','admin@riorental.com','$2y$12$lUm4p4dy99hUbjkJ6/QYn.iUpxEuko2WP.B0VDtCqsdBv5Q08Thoa','081234567890','admin'),(2,'Rio Saputra','rio@riorental.com','$2y$12$kb9yducz3/xuf.PrMbreR.ewEeb5Nmq7eAbN.KyhbEMz4jHYhrGQO','081298765432','pelanggan'),(3,'Siti Nurhaliza','siti@riorental.com','$2y$12$AsRiwgsSYs.bHseTmzW1FevP.nIJnuMwhXjEYt3s5MPLlbpHGohzK','085611223344','pelanggan');
+INSERT INTO `users` VALUES (1,'Admin RioRental','admin@riorental.com','$2y$12$9UPjtKQEGCsXl4dAqcQf6.3J58FbDQ7BFZQesZwJcnFHMdE5zMM/C','081234567890','admin'),(2,'Rio Saputra','rio@riorental.com','$2y$12$SNkmCAs6CnSCT/RRNwzSjuWvPTetDeoBxH.adyfiYQXXNjepZDNm6','081298765432','pelanggan'),(3,'Siti Nurhaliza','siti@riorental.com','$2y$12$AauVBwhz1uyDWowaqg80Pu71TqD4Awc9tjGrpbZ2wPxL.nOzzK2au','085611223344','pelanggan');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -253,4 +253,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-29  9:59:00
+-- Dump completed on 2026-12-29 10:07:31

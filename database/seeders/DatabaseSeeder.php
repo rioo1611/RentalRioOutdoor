@@ -43,6 +43,7 @@ class DatabaseSeeder extends Seeder
         $katTenda = Kategori::create(['nama_kategori' => 'Tenda & Shelter']);
         $katCarrier = Kategori::create(['nama_kategori' => 'Tas Carrier & Daypack']);
         $katSepatu = Kategori::create(['nama_kategori' => 'Sepatu Gunung']);
+        $katTracking = Kategori::create(['nama_kategori' => 'Tracking Pole']);
 
         $tenda4p = AlatOutdoor::create([
             'id_kategori' => $katTenda->id_kategori,
@@ -81,6 +82,14 @@ class DatabaseSeeder extends Seeder
             'nama_alat' => 'Sepatu Gunung Pria Bourderis Arei Outdoorgear',
             'harga_per_hari' => 40000,
             'stok' => 9,
+            'status' => 'Tersedia',
+        ]);
+
+        AlatOutdoor::create([
+            'id_kategori' => $katTracking->id_kategori,
+            'nama_alat' => 'Tracking Pole Gunung Adjustable',
+            'harga_per_hari' => 15000,
+            'stok' => 12,
             'status' => 'Tersedia',
         ]);
 
