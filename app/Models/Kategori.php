@@ -34,6 +34,8 @@ class Kategori extends Model
             'tenda' => 'images/kategori/tenda.jpg',
             'carrier' => 'images/kategori/carrier.jpg',
             'tas' => 'images/kategori/carrier.jpg',
+            'sepatu' => 'images/kategori/sepatu.jpg',
+            'shoe' => 'images/kategori/sepatu.jpg',
             'sleeping' => 'images/kategori/sleeping.jpg',
             'masak' => 'images/kategori/masak.jpg',
             'logistik' => 'images/kategori/masak.jpg',

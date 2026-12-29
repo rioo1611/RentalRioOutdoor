@@ -82,6 +82,12 @@ class AlatOutdoor extends Model
                 ['nama' => 'Putih Abu', 'hex' => '#D1D5DB', 'path' => 'images/alat/tenda-putih.png'],
                 ['nama' => 'Oranye Biru', 'hex' => '#F97316', 'path' => 'images/alat/tenda-oranye.jpg'],
             ];
+        } elseif (str_contains($nama, 'sepatu') || str_contains($nama, 'bourderis')) {
+            $candidates = [
+                ['nama' => 'Khaky', 'hex' => '#A6835D', 'path' => 'images/alat/sepatu-khaky.jpg'],
+                ['nama' => 'Brown', 'hex' => '#5E453B', 'path' => 'images/alat/sepatu-brown.jpg'],
+                ['nama' => 'Grey', 'hex' => '#4B5563', 'path' => 'images/alat/sepatu-grey.jpg'],
+            ];
         }
 
         $result = [];
@@ -104,12 +110,18 @@ class AlatOutdoor extends Model
 
         return str_contains($nama, 'carrier')
             || str_contains($nama, 'daypack')
+            || str_contains($nama, 'sepatu')
+            || str_contains($nama, 'bourderis')
             || (str_contains($nama, 'tenda') && ! str_contains($nama, 'lampu'));
     }
 
     public function hasSpecSheet(): bool
     {
-        return str_contains(strtolower($this->nama_alat ?? ''), 'carrier');
+        $nama = strtolower($this->nama_alat ?? '');
+
+        return str_contains($nama, 'carrier')
+            || str_contains($nama, 'sepatu')
+            || str_contains($nama, 'bourderis');
     }
 
     public function gambarUrl(?string $warna = null): string

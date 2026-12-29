@@ -247,5 +247,12 @@ class RentalFlowTest extends TestCase
             'nama_alat' => 'Sepatu Tracking Waterproof',
             'stok' => 5,
         ]);
+
+        $this->get('/katalog?kategori=' . $kat->id_kategori)
+            ->assertOk()
+            ->assertSee('Sepatu Tracking Waterproof')
+            ->assertSee('Khaky')
+            ->assertSee('Brown')
+            ->assertSee('Grey');
     }
 }

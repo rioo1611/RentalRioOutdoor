@@ -42,6 +42,7 @@ class DatabaseSeeder extends Seeder
 
         $katTenda = Kategori::create(['nama_kategori' => 'Tenda & Shelter']);
         $katCarrier = Kategori::create(['nama_kategori' => 'Tas Carrier & Daypack']);
+        $katSepatu = Kategori::create(['nama_kategori' => 'Sepatu Gunung']);
 
         $tenda4p = AlatOutdoor::create([
             'id_kategori' => $katTenda->id_kategori,
@@ -72,6 +73,14 @@ class DatabaseSeeder extends Seeder
             'nama_alat' => 'Daypack Summit 25L Waterproof',
             'harga_per_hari' => 20000,
             'stok' => 10,
+            'status' => 'Tersedia',
+        ]);
+
+        AlatOutdoor::create([
+            'id_kategori' => $katSepatu->id_kategori,
+            'nama_alat' => 'Sepatu Gunung Pria Bourderis Arei Outdoorgear',
+            'harga_per_hari' => 40000,
+            'stok' => 9,
             'status' => 'Tersedia',
         ]);
 

@@ -16,7 +16,7 @@
                 Sewa Alat <span class="text-orange-500 italic">Siap Pakai</span>
             </h1>
             <p class="text-slate-600 text-base sm:text-lg max-w-xl leading-relaxed">
-                Temukan tenda dome waterproof, flysheet, carrier gunung, dan daypack terawat dengan harga sewa harian yang jelas.
+                Temukan tenda dome waterproof, flysheet, carrier gunung, daypack, hingga sepatu gunung terawat dengan harga sewa harian yang jelas.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -111,14 +111,25 @@
         <a href="{{ route('katalog.index') }}" class="text-sm font-bold text-blue-600 hover:text-blue-700">Lihat Semua &rarr;</a>
     </div>
 
-    @php $isTwoCats = $kategoriList->count() <= 2; @endphp
-    <div class="grid {{ $isTwoCats ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' }} gap-4">
+    @php
+        $katCount = $kategoriList->count();
+        $katGrid = match (true) {
+            $katCount <= 2 => 'grid-cols-1 sm:grid-cols-2',
+            $katCount === 3 => 'grid-cols-1 sm:grid-cols-3',
+            $katCount === 4 => 'grid-cols-2 lg:grid-cols-4',
+            default => 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
+        };
+    @endphp
+    <div class="grid {{ $katGrid }} gap-4">
         @foreach($kategoriList as $kat)
-            @php $isCarrierCat = str_contains(strtolower($kat->nama_kategori), 'carrier'); @endphp
+            @php
+                $katLower = strtolower($kat->nama_kategori);
+                $isPosterCat = str_contains($katLower, 'carrier') || str_contains($katLower, 'sepatu');
+            @endphp
             <a href="{{ route('katalog.index', ['kategori' => $kat->id_kategori]) }}"
-                class="group relative {{ $isTwoCats ? 'aspect-[16/9]' : 'aspect-[3/4]' }} rounded-2xl overflow-hidden shadow-sm border border-slate-200 block {{ $isCarrierCat ? 'bg-white' : '' }}">
+                class="group relative {{ $katCount <= 3 ? 'aspect-[4/3]' : 'aspect-[3/4]' }} rounded-2xl overflow-hidden shadow-sm border border-slate-200 block {{ $isPosterCat ? 'bg-white' : '' }}">
                 <img src="{{ $kat->gambarUrl() }}" alt="{{ $kat->nama_kategori }}"
-                    class="w-full h-full {{ $isCarrierCat ? 'object-contain pt-2 pb-16 px-2 bg-white' : 'object-cover' }} group-hover:scale-105 transition duration-500">
+                    class="w-full h-full {{ $isPosterCat ? 'object-contain pt-2 pb-16 px-2 bg-white' : 'object-cover' }} group-hover:scale-105 transition duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/20 to-transparent"></div>
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-500 text-white shadow-sm">
                     {{ $kat->alat_outdoor_count }} Alat
